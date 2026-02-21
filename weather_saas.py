@@ -20,7 +20,6 @@ def get_weather():
     location = data["location"]
     date = data["date"]
 
-    # Запит до Visual Crossing API
     url = f"https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/{location}/{date}?unitGroup=metric&key={WEATHER_API_KEY}&contentType=json"
     
     try:
@@ -49,4 +48,5 @@ def get_weather():
         return jsonify({"error": str(e)}), 500
 
 if __name__ == '__main__':
+
     app.run(host='0.0.0.0', port=8000)
